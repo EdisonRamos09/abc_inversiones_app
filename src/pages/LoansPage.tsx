@@ -65,7 +65,7 @@ import type {
 const emptyRelatedData: RelatedData = {
   installments: [],
   payments: [],
-  vouchers: [],
+  pendingInvestorVouchers: 0,
 }
 
 function withPaymentProgress(loan: Loan, installments: RelatedData["installments"] = []) {
@@ -281,7 +281,7 @@ export default function LoansPage() {
         setRelatedData({
           installments,
           payments: [],
-          vouchers: [],
+          pendingInvestorVouchers: bundle.pendingInvestorVouchers ?? 0,
         })
         setRelatedDataLoanId(id)
       } catch (error) {
@@ -314,7 +314,7 @@ export default function LoansPage() {
     setRelatedData({
       installments: detailQuery.data.installments,
       payments: [],
-      vouchers: [],
+      pendingInvestorVouchers: detailQuery.data.pendingInvestorVouchers ?? 0,
     })
     setRelatedDataLoanId(detailLoanId)
     setDetailError(null)
@@ -553,7 +553,10 @@ export default function LoansPage() {
         onOpenLoan={handleOpenLoanDetail}
         onPageChange={setPage}
         onStatusFilterChange={handleStatusFilterChange}
-        onSearchQueryChange={setSearchQuery}
+        onSearchQueryChange={(query) => {
+          setSearchQuery(query)
+          setPage(1)
+        }}
       />
 
       <Drawer
